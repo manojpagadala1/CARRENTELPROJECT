@@ -1,0 +1,162 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --theme-bg: #040918;
+  --theme-primary-rgb: 14, 165, 233;
+  --theme-secondary-rgb: 56, 189, 248;
+  --theme-accent-rgb: 239, 68, 68;
+  --theme-primary: rgb(14, 165, 233);
+  --theme-secondary: rgb(56, 189, 248);
+  --theme-accent: rgb(239, 68, 68);
+  --scroll-progress: 0;
+  --mouse-x: 0;
+  --mouse-y: 0;
+}
+
+@layer base {
+  html {
+    background-color: var(--theme-bg);
+    color: #f1f5f9;
+    font-family: "Inter", system-ui, sans-serif;
+    overflow-x: hidden;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: transparent;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: "Outfit", "Inter", sans-serif;
+  }
+
+  /* Sleek dark scrollbar tinted with active theme */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #04070f;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(var(--theme-primary-rgb), 0.45);
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--theme-secondary);
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply backdrop-blur-xl border border-white/15 shadow-glass;
+    background-color: rgba(8, 14, 30, 0.52);
+  }
+
+  .glass-card {
+    @apply backdrop-blur-lg border border-white/10 rounded-2xl transition-all duration-300;
+    background-color: rgba(9, 16, 36, 0.46);
+  }
+
+  .glass-card:hover {
+    border-color: rgba(var(--theme-secondary-rgb), 0.48);
+    background-color: rgba(14, 24, 52, 0.58);
+    box-shadow: 0 0 36px -8px rgba(var(--theme-primary-rgb), 0.45);
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold tracking-wide text-white transition-all duration-300 hover:scale-[1.03] active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100;
+    background: linear-gradient(120deg, var(--theme-primary), var(--theme-secondary));
+    box-shadow: 0 0 28px -6px rgba(var(--theme-primary-rgb), 0.65);
+  }
+
+  .btn-primary:hover {
+    box-shadow: 0 0 42px -4px rgba(var(--theme-secondary-rgb), 0.8);
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-white/5 px-7 py-3.5 text-sm font-semibold tracking-wide text-white backdrop-blur-md transition-all duration-300 active:scale-[0.98];
+  }
+
+  .btn-secondary:hover {
+    border-color: rgba(var(--theme-secondary-rgb), 0.65);
+    background-color: rgba(var(--theme-primary-rgb), 0.16);
+    color: var(--theme-secondary);
+  }
+
+  .input-dark {
+    @apply w-full rounded-xl border border-white/15 bg-navy-950/80 px-4 py-3 text-sm text-white placeholder-slate-500 outline-none transition-all duration-200 focus:border-electric-400 focus:ring-2 focus:ring-electric-500/20;
+  }
+
+  .label-dark {
+    @apply mb-1.5 block text-xs font-medium uppercase tracking-wider text-slate-300;
+  }
+
+  .section-eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.2em];
+    border: 1px solid rgba(var(--theme-secondary-rgb), 0.35);
+    background-color: rgba(var(--theme-primary-rgb), 0.13);
+    color: var(--theme-secondary);
+  }
+
+  .theme-text {
+    color: var(--theme-secondary);
+  }
+
+  .theme-gradient-text {
+    background-image: linear-gradient(
+      115deg,
+      var(--theme-secondary),
+      #ffffff 55%,
+      var(--theme-accent)
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+/* Cinematic vignette overlay */
+.vignette {
+  background: radial-gradient(
+    ellipse at center,
+    transparent 40%,
+    rgba(4, 7, 15, 0.85) 100%
+  );
+}
+
+/* Subtle animated border shimmer for featured cards */
+@keyframes shimmerSlide {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.shimmer-line {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(56, 189, 248, 0.55),
+    transparent
+  );
+  background-size: 200% 100%;
+  animation: shimmerSlide 4s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shimmer-line,
+  .animate-pulse-slow,
+  .animate-float-slow {
+    animation: none !important;
+  }
+}
